@@ -1401,17 +1401,19 @@ const withForm = createComponentMixin({
             return data;
         };
 
-        // formValidateResolve is called by "validateForm" once client receives validation response from server that does not
-        // trigger another server validation
-        let formValidateResolve = null;
-
         function scheduleValidateForm(self) {
             setTimeout(() => {
                 self.setState(previousState => ({
                     formState: previousState.formState.withMutations(mutState => {
                         validateFormState(self, mutState);
                     })
-                }));
+                }), () => {
+                    if (self._resolveFormValidation && self.isFormServerValidated()) {
+                        const resolve = self._resolveFormValidation;
+                        self._resolveFormValidation = null;
+                        resolve();
+                    }
+                });
             }, 0);
         }
 
@@ -1463,6 +1465,9 @@ const withForm = createComponentMixin({
                                                     mutStateData.setIn([attr, 'serverValidation'], response.data[attr] || true);
                                                 }
                                             }
+                                            if (self.localValidateFormValues) {
+                                                self.localValidateFormValues(mutStateData);
+                                            }
                                         }));
                                     })
                                 }));
@@ -1482,12 +1487,6 @@ const withForm = createComponentMixin({
                                 // scheduleValidateForm(self);
                             }
                         });
-                } else {
-                    if (formValidateResolve) {
-                        const resolve = formValidateResolve;
-                        formValidateResolve = null;
-                        resolve();
-                    }
                 }
             }
 
@@ -1650,7 +1649,7 @@ const withForm = createComponentMixin({
         proto.waitForFormServerValidated = async function () {
             if (!this.isFormServerValidated()) {
                 await new Promise(resolve => {
-                    formValidateResolve = resolve;
+                    this._resolveFormValidation = resolve;
                 });
             }
         };

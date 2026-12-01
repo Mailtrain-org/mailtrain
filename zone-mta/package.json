@@ -1,7 +1,7 @@
 {
     "name": "mailtrain-zone-mta",
     "private": true,
-    "version": "3.0.0-rc.2",
+    "version": "3.0.0",
     "description": "Mailtrain builtin ZoneMTA instance",
     "main": "index.js",
     "scripts": {

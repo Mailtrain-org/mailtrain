@@ -12,7 +12,7 @@ From the repository root on Node 24:
 
 ```sh
 node --test scripts/release.test.js
-node scripts/release.js v3.0.0-rc.2
+node scripts/release.js v3.0.0
 ```
 
 The second command reads the five first-party manifests and lock roots plus the
@@ -80,7 +80,7 @@ The intended binding is deliberately exact:
 | --- | --- |
 | GitHub repository | `Mailtrain-org/mailtrain` |
 | Workflow | `.github/workflows/release.yml` from that same release tag |
-| Trigger | Push of `refs/tags/v3.0.0-rc.2` for this RC |
+| Trigger | Push of `refs/tags/v3.0.0` for this release |
 | GitHub environment | `mailtrain-release` |
 | Issuer | `https://token.actions.githubusercontent.com` (GitHub.com) |
 | Docker organization/login | `mailtrain` |
@@ -94,11 +94,11 @@ ordered claim list (administrative payload, not executed by this run):
 {"use_default": false, "include_claim_keys": ["repo", "context", "workflow_ref", "ref"]}
 ```
 
-For the RC, the intended subject/ruleset is the following single exact string,
+For 3.0.0, the intended subject/ruleset is the following single exact string,
 without wildcards:
 
 ```text
-repo:Mailtrain-org/mailtrain:environment:mailtrain-release:workflow_ref:Mailtrain-org/mailtrain/.github/workflows/release.yml@refs/tags/v3.0.0-rc.2:ref:refs/tags/v3.0.0-rc.2
+repo:Mailtrain-org/mailtrain:environment:mailtrain-release:workflow_ref:Mailtrain-org/mailtrain/.github/workflows/release.yml@refs/tags/v3.0.0:ref:refs/tags/v3.0.0
 ```
 
 An environment's default subject omits the workflow and tag. It is insufficient
@@ -116,9 +116,10 @@ only the `mailtrain/mailtrain` Image Pull and Image Push resource scopes.
 Pull access is needed to assemble and read back that repository's manifests. Review other matching rulesets
 so their union does not widen authority. Do not grant whole-organization push,
 Build Cloud, unrelated repositories or a branch wildcard. GitHub's environment
-must allow release tags only (`v3.*`), require Kam's review and disallow approval
-bypass/self-review as supported by the repository plan. Protect the tag namespace
-against unauthorized creation or replacement. If required environment protection
+must allow release tags only (`v3.*`), require Kam's review and disallow
+administrator bypass. With one designated reviewer, Kam can review a tag push
+from his account. Enable Prevent self-review when a separate reviewer is
+available. Protect the tag namespace against unauthorized creation or replacement. If required environment protection
 is unavailable, leave publishing disabled until an equivalent reviewed control
 is agreed.
 
@@ -165,10 +166,11 @@ plan before requesting approval of the annotated tag and publication. The tag
 workflow requires the branch qualification on its exact checkout. It verifies
 publishing configuration and the tag, builds and tests the images it will
 publish, and checks the issued OIDC claims before sign-in. It pushes the tested
-platform tags (`3.0.0-rc.2-amd64`, `3.0.0-rc.2-arm64`), assembles
-`mailtrain/mailtrain:3.0.0-rc.2`, and reads back the manifest's exact amd64/arm64
+platform tags (`3.0.0-amd64`, `3.0.0-arm64`), assembles
+`mailtrain/mailtrain:3.0.0`, and reads back the manifest's exact amd64/arm64
 platform set. It never updates `latest` for an alpha, beta or RC. It creates the
-GitHub prerelease last, with the exact CHANGELOG body and `make_latest: false`.
+GitHub release last with the exact CHANGELOG body. Only stable releases can
+become the latest GitHub release.
 There is no automatic notes generator or independent version source.
 
 For `3.0.0`, update the five package roots and their locks, write that CHANGELOG

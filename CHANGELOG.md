@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.0.0
+
+Mailtrain 3 runs on Node.js 24 with Docker images for Linux amd64 and arm64.
+For a fresh installation, follow the README. When upgrading from v2, test on a
+copy and follow the upgrade guide for backups, configuration and rollback.
+
+  * Preserve supported v2 data and files. The administrator archive keeps legacy
+    templates, campaigns, triggers and reports available for reference. The
+    upgrade guide lists retired features and integration changes.
+  * Fix HTML escaping in public archives (#1396, @p-w), verify AWS SNS webhook
+    requests (#1389), and update dependencies used for uploads, template
+    rendering and delivery.
+  * Restrict ImageMagick to native image decoding in the Docker runtime and
+    disable document, vector and script input formats for Mosaico resizing.
+  * Install the Debian security update for Zstandard (CVE-2026-124851).
+  * Amazon SES sending now uses the SES v2 API. Review provider webhook
+    verification and ensure the sending identity can use `ses:SendEmail`.
+  * Qualify fresh installs, browser workflows, SMTP delivery and a representative
+    v2 upgrade in CI.
+
+Thanks to @bures for the v3 foundation and to the contributors credited in the
+[release candidate notes](https://github.com/Mailtrain-org/mailtrain/releases/tag/v3.0.0-rc.1).
+
 ## 3.0.0-rc.2
 
 Test this candidate on a fresh installation or an upgrade of a backup copy.

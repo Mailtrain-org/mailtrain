@@ -1,8 +1,8 @@
-# Upgrade to Mailtrain 3.0.0-rc.2
+# Upgrade to Mailtrain 3.0.0
 
-This candidate must first be tested on a copy. Use the explicit
-`mailtrain/mailtrain:3.0.0-rc.2` image after publication, or build the reviewed
-release checkout. Do not use `latest` to select the RC. For source installations,
+Test the upgrade on a copy first. Use the explicit
+`mailtrain/mailtrain:3.0.0` image after publication, or build the reviewed
+release checkout. Use the versioned image for a reproducible upgrade. For source installations,
 install the RC lockfiles, rebuild MJML and the client, and run with the same
 production configuration and `server` working directory described in README.
 
