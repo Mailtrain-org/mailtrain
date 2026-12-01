@@ -16,6 +16,15 @@ if [[ "$actual" != "$platform" ]]; then
     exit 1
 fi
 
+docker run --rm --network none --platform "$platform" --entrypoint bash "$image" -e -c '
+    fixture=$(mktemp)
+    printf "<image/>\n" >"$fixture"
+    if denial=$(identify "MSL:$fixture" 2>&1); then
+        echo "The XML image format must be blocked by ImageMagick policy" >&2
+        exit 1
+    fi
+    [[ $denial == *"security policy"* && $denial == *"MSL"* ]] || { echo "$denial" >&2; exit 1; }
+'
 docker run --rm --network none --platform "$platform" --entrypoint npm -w /app/server "$image" test
 docker run --rm --network none --platform "$platform" --entrypoint npm -w /app/zone-mta "$image" test
 export MAILTRAIN_IMAGE="$image"

@@ -40,12 +40,16 @@ test('checkout manifests, lock roots and release notes agree', () => {
     const version = require('../server/package.json').version;
     const plan = prepare(source, 'v' + version);
     assert.ok(plan.release.body.length > 0);
-    assert.deepEqual(plan.imageTags, ['mailtrain/mailtrain:' + version]);
+    assert.ok(plan.imageTags.includes('mailtrain/mailtrain:' + version));
 });
 
 test('RC produces exact notes without a latest tag', t => {
     const plan = prepare(fixture(t), 'v3.0.0-rc.1');
-    assert.deepEqual(plan.imageTags, ['mailtrain/mailtrain:3.0.0-rc.1']);
+    assert.deepEqual(plan.imageTags, [
+        'mailtrain/mailtrain:3.0.0-rc.1-amd64',
+        'mailtrain/mailtrain:3.0.0-rc.1-arm64',
+        'mailtrain/mailtrain:3.0.0-rc.1'
+    ]);
     assert.equal(plan.release.prerelease, true);
     assert.equal(plan.release.make_latest, 'false');
     assert.equal(plan.release.body, 'Exact notes from @contributor.');
@@ -53,7 +57,11 @@ test('RC produces exact notes without a latest tag', t => {
 
 test('stable release defaults to a versioned image and extracts only that release entry', t => {
     const plan = prepare(fixture(t, '3.0.0'), 'v3.0.0');
-    assert.deepEqual(plan.imageTags, ['mailtrain/mailtrain:3.0.0']);
+    assert.deepEqual(plan.imageTags, [
+        'mailtrain/mailtrain:3.0.0-amd64',
+        'mailtrain/mailtrain:3.0.0-arm64',
+        'mailtrain/mailtrain:3.0.0'
+    ]);
     assert.equal(plan.release.prerelease, false);
     assert.equal(plan.release.make_latest, 'true');
     assert.equal(plan.release.body, 'Exact notes from @contributor.');
@@ -63,7 +71,12 @@ test('stable release defaults to a versioned image and extracts only that releas
 test('Docker latest requires explicit approval on a stable release', t => {
     const env = {RELEASE_PROMOTE_LATEST: 'true'};
     const plan = prepare(fixture(t, '3.0.0'), 'v3.0.0', env);
-    assert.deepEqual(plan.imageTags, ['mailtrain/mailtrain:3.0.0', 'mailtrain/mailtrain:latest']);
+    assert.deepEqual(plan.imageTags, [
+        'mailtrain/mailtrain:3.0.0-amd64',
+        'mailtrain/mailtrain:3.0.0-arm64',
+        'mailtrain/mailtrain:3.0.0',
+        'mailtrain/mailtrain:latest'
+    ]);
     assert.equal(plan.promoteLatest, true);
     assert.throws(() => prepare(fixture(t), 'v3.0.0-rc.1', env), /Only a stable release/);
     assert.throws(() => prepare(fixture(t), 'v3.0.0-rc.1', {RELEASE_PROMOTE_LATEST: 'yes'}), /must be true or false/);

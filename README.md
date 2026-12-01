@@ -1,6 +1,6 @@
 # Mailtrain v3
 
-Test Mailtrain **3.0.0-rc.2** upgrades on a copy. Read [UPGRADE.md](UPGRADE.md)
+Test Mailtrain **3.0.0** upgrades on a copy. Read [UPGRADE.md](UPGRADE.md)
 for the procedure and the legacy records available in the archive.
 [RELEASING.md](RELEASING.md) covers release preparation.
 
@@ -10,15 +10,14 @@ Docker Engine/Desktop with Compose v2 supports both `linux/amd64` and
 `linux/arm64`. Once the release is published, use its pinned version:
 
 ```sh
-git clone --branch v3.0.0-rc.2 --recurse-submodules https://github.com/Mailtrain-org/mailtrain.git
+git clone --branch v3.0.0 --recurse-submodules https://github.com/Mailtrain-org/mailtrain.git
 cd mailtrain
-export MAILTRAIN_IMAGE=mailtrain/mailtrain:3.0.0-rc.2
+export MAILTRAIN_IMAGE=mailtrain/mailtrain:3.0.0
 docker compose pull mysql redis mailtrain
 docker compose up -d --no-build --wait
 ```
 
-The RC never updates `latest`. Keep the explicit version in deployment
-configuration. The Compose file includes a source build, so `--no-build` selects
+Keep the explicit version in deployment configuration. The Compose file includes a source build, so `--no-build` selects
 the pulled release artifact. For a local build of a reviewed checkout, follow
 "Run the source with Docker" below. Existing v2 installations must follow the
 upgrade procedure before attaching their data.
@@ -106,10 +105,14 @@ from the host. The Compose database defaults are private to its Docker network;
 source processes need host-reachable services. MongoDB is unnecessary when
 `builtinZoneMTA.enabled` is false; select an external SMTP provider instead.
 
+Configure the ImageMagick policy for the Mailtrain process to disable external
+delegates and document, vector and scripting decoders. The Docker image applies
+these restrictions while keeping the distribution resource limits.
+
 After publication, clone the release with its pinned submodule, then build:
 
 ```sh
-git clone --branch v3.0.0-rc.2 --recurse-submodules https://github.com/Mailtrain-org/mailtrain.git
+git clone --branch v3.0.0 --recurse-submodules https://github.com/Mailtrain-org/mailtrain.git
 cd mailtrain
 sh client/build-mjml.sh
 for dir in shared client server zone-mta; do (cd "$dir" && npm ci); done

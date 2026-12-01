@@ -114,7 +114,7 @@ async function browserWalk(trusted, publicBase, ids, password = 'smoke-test-pass
         const list = await rest('lists/' + ids.list);
         await page.goto(publicBase + '/subscription/' + list.cid);
         await page.locator('input[name="EMAIL"]').waitFor({state: 'visible'});
-        if (catcher) await require('./forms').publicWalk(page, publicBase, catcher, list);
+        if (catcher) await require('./forms').publicWalk(page, publicBase, catcher, list, ids.previewFile);
         if (ids.legacy) {
             await page.goto(trusted + '/settings');
             await page.getByRole('link', {name: 'Archived v2 records'}).click();

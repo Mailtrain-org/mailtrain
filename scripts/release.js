@@ -9,6 +9,7 @@ const repository = 'Mailtrain-org/mailtrain';
 const workflow = '.github/workflows/release.yml';
 const environment = 'mailtrain-release';
 const image = 'mailtrain/mailtrain';
+const architectures = ['amd64', 'arm64'];
 
 // This is also the local dry run: no network, Docker, credentials or writes.
 function prepare(root, tag, env = {}, requirePublisher = false) {
@@ -55,11 +56,16 @@ function prepare(root, tag, env = {}, requirePublisher = false) {
                 'Missing Docker Hub publisher configuration');
         }
     }
+    const versionedImage = image + ':' + version;
     return {
         version, tag, repository, workflow, environment, image,
-        platforms: ['linux/amd64', 'linux/arm64'],
+        platforms: architectures.map(arch => 'linux/' + arch),
         promoteLatest,
-        imageTags: [image + ':' + version, ...(promoteLatest ? [image + ':latest'] : [])],
+        imageTags: [
+            ...architectures.map(arch => versionedImage + '-' + arch),
+            versionedImage,
+            ...(promoteLatest ? [image + ':latest'] : [])
+        ],
         oidcSubject: subject,
         release: {tag_name: tag, name: 'Mailtrain ' + version, body, draft: false, prerelease, make_latest: prerelease ? 'false' : 'true'}
     };
@@ -70,7 +76,7 @@ function assertQualified(run, jobs, commit) {
     assert.equal(run.head_branch, 'v3', 'Qualification must use the v3 branch');
     assert.equal(run.event, 'push', 'Qualification must run after the merge to v3');
     assert.equal(run.conclusion, 'success', 'The v3 qualification workflow must pass before tagging');
-    for (const arch of ['amd64', 'arm64']) {
+    for (const arch of architectures) {
         const job = jobs.find(candidate => candidate.name === 'build (' + arch + ')');
         assert.equal(job?.conclusion, 'success', 'Missing successful ' + arch + ' build');
         const qualification = job.steps?.find(step => step.name === 'Qualify image before tagging');

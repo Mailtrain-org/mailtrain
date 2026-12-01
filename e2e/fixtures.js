@@ -86,8 +86,11 @@ async function supportedFixture(trusted, v2 = false, password = 'smoke-test-pass
     });
     for (const [type, subType, id] of [['template', 'file', ids.code], ['template', 'file', ids.mosaico], ['mosaicoTemplate', 'file', ids.mosaicoBase], ['mosaicoTemplate', 'block', ids.mosaicoBase]]) {
         const upload = new FormData();
-        upload.append('files[]', new Blob([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aD1sAAAAASUVORK5CYII=', 'base64')], {type: 'image/png'}), 'upgrade-file.png');
-        await request(`/rest/files/${type}/${subType}/${id}`, upload, 'POST', true);
+        upload.append('files[]', new Blob([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR4nGP4z8DAAMIM/4EAAB/uBfsL2WiLAAAAAElFTkSuQmCC', 'base64')], {type: 'image/png'}), 'upgrade-file.png');
+        const reply = JSON.parse(await request(`/rest/files/${type}/${subType}/${id}`, upload, 'POST', true));
+        if (!v2 && type === 'template' && id === ids.mosaico) {
+            ids.previewFile = reply.files[0].url;
+        }
     }
     ids.channel = await rest('channels', {
         name: 'Upgrade channel', description: '', namespace: ids.namespace, cpg_name: 'Channel campaign', cpg_description: '',

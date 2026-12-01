@@ -54,20 +54,40 @@ async function saveForms(page, trusted, ids, rest) {
     assert.equal((await tokenReset).status(), 200);
     assert.notEqual(await rest('access-token'), oldToken);
     console.log('Settings and personal API token browser save/reset passed');
-    await rest('blacklist/blocked-browser@example.test', undefined, 'DELETE');
+    const email = 'blocked-browser@example.test';
+    await rest('blacklist/' + email, undefined, 'DELETE');
     await page.goto(trusted + '/blacklist');
-    await page.locator('#form_email').fill('blocked-browser@example.test');
-    const added = page.waitForResponse(r => r.url().endsWith('/rest/blacklist') && r.request().method() === 'POST');
-    added.catch(() => {});
-    await page.getByRole('button', {name: /add/i}).last().click();
-    assert.equal((await added).status(), 200);
-    await page.getByRole('cell', {name: 'blocked-browser@example.test', exact: true}).waitFor({state: 'visible'});
+    // Submit while validation of the entered address is still in flight.
+    const validationUrl = '**/rest/blacklist-validate';
+    const {promise: validationAllowed, resolve: allowValidation} = Promise.withResolvers();
+    const holdValidation = async route => {
+        if (route.request().postDataJSON()?.email === email) {
+            await validationAllowed;
+        }
+        await route.continue();
+    };
+    await page.route(validationUrl, holdValidation);
+    try {
+        const validating = page.waitForRequest(r => r.url().endsWith('/rest/blacklist-validate') && r.postDataJSON()?.email === email);
+        validating.catch(() => {});
+        await page.locator('#form_email').fill(email);
+        await validating;
+        const added = page.waitForResponse(r => r.url().endsWith('/rest/blacklist') && r.request().method() === 'POST');
+        added.catch(() => {});
+        await page.getByRole('button', {name: /add/i}).last().click();
+        allowValidation();
+        assert.equal((await added).status(), 200);
+        await page.getByRole('cell', {name: email, exact: true}).waitFor({state: 'visible'});
+    } finally {
+        allowValidation();
+        await page.unroute(validationUrl, holdValidation);
+    }
     console.log('Blacklist browser add/readback passed');
 }
 
 module.exports = {dateWalk, saveForms};
 
-async function publicWalk(page, publicBase, catcher, list) {
+async function publicWalk(page, publicBase, catcher, list, previewFile) {
     const {setTimeout: delay} = require('node:timers/promises');
     const email = 'public-browser-' + Date.now().toString(36) + '@example.test';
     async function messageLink(pattern, recipient = email) {
@@ -87,13 +107,20 @@ async function publicWalk(page, publicBase, catcher, list) {
         throw new Error('Public subscription email/link was not received');
     }
     await page.goto(publicBase + '/subscription/' + list.cid);
-    const placeholder = await page.evaluate(async url => {
+    const imageSize = url => page.evaluate(async src => {
         const image = new Image();
-        image.src = url;
+        image.src = src;
         await image.decode();
         return {width: image.naturalWidth, height: image.naturalHeight};
-    }, publicBase + '/mosaico/img?method=placeholder&params=321,123');
-    assert.deepEqual(placeholder, {width: 321, height: 123});
+    }, url);
+    const placeholder = publicBase + '/mosaico/img?method=placeholder&params=321,123';
+    assert.deepEqual(await imageSize(placeholder), {width: 321, height: 123});
+    if (previewFile) {
+        const resize = new URL('/mosaico/img', publicBase);
+        resize.search = new URLSearchParams({method: 'resize', params: '4,4', src: previewFile});
+        assert.deepEqual(await imageSize(resize.href), {width: 4, height: 4});
+        console.log('Mosaico rendered a resized preview of the uploaded PNG');
+    }
     await page.locator('input[name="EMAIL"]').fill(email);
     await page.locator('form [type="submit"]').click();
     await page.waitForURL(/confirm-subscription-notice/);

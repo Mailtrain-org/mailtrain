@@ -34,8 +34,10 @@ FROM node:${NODE_VERSION}-trixie-slim
 ENV NODE_ENV=production
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    bash pwgen netcat-openbsd imagemagick fonts-dejavu-core ca-certificates \
+    bash pwgen netcat-openbsd imagemagick fonts-dejavu-core ca-certificates libzstd1 \
     && rm -rf /var/lib/apt/lists/*
+# Keep Debian's resource limits and disable document, vector and script decoders.
+RUN sed -i '/<\/policymap>/i\  <policy domain="delegate" rights="none" pattern="*"/>\n  <policy domain="coder" rights="none" pattern="{MSL,MVG,MSVG,SVG,SVGZ,XPS,PS,PS2,PS3,EPS,PDF}"/>' /etc/ImageMagick-7/policy.xml
 COPY --chown=node:node server ./server
 COPY --chown=node:node shared ./shared
 COPY --chown=node:node zone-mta ./zone-mta
