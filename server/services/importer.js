@@ -129,16 +129,18 @@ function prepareCsv(impt) {
 
     const importProcessor = new Writable({
         write(chunk, encoding, callback) {
-            processRows([{chunk, encoding}]).then(() => callback());
+            processRows([{chunk, encoding}]).then(() => callback(), callback);
         },
         writev(chunks, callback) {
-            processRows(chunks).then(() => callback());
+            processRows(chunks).then(() => callback(), callback);
         },
         final(callback) {
-            finishWithSuccess().then(() => callback());
+            finishWithSuccess().then(() => callback(), callback);
         },
         objectMode: true
     });
+
+    importProcessor.on('error', err => finishWithError('Error importing CSV file.', err));
 
     parser.pipe(importProcessor);
     inputStream.pipe(parser);
