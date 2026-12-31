@@ -233,7 +233,7 @@ export default class CUD extends Component {
 
                     <InputField id="daysAfter" label={t('triggerFires')}/>
 
-                    <AlignedRow>days after:</AlignedRow>
+                    <AlignedRow>{t('daysAfter-1')}</AlignedRow>
 
                     {entityKey === Entity.SUBSCRIPTION && <Dropdown id="subscriptionEvent" label={t('event')} options={this.eventOptions[Entity.SUBSCRIPTION]} help={t('selectTheEventThatTriggersSendingThe')}/>}
 

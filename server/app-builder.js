@@ -2,9 +2,10 @@
 
 const config = require('./lib/config');
 const log = require('./lib/log');
+const {tUI} = require('./lib/translate');
 
 const express = require('express');
-const expressLocale = require('express-locale');
+const createMailtrainLocale = require('./lib/locale-variant');
 const bodyParser = require('body-parser');
 const path = require('path');
 const favicon = require('serve-favicon');
@@ -191,16 +192,7 @@ async function createApp(appType) {
         }));
     }
 
-    app.use(expressLocale({
-        priority: ['query', 'cookie', 'accept-language', 'default'],
-        query: {
-            name: 'locale'
-        },
-        cookie: {
-            name: 'i18nextLng'
-        },
-        default: config.defaultLanguage
-    }));
+    app.use(createMailtrainLocale(config.defaultLanguage, config.enabledLanguages));
 
     app.use(flash());
 
@@ -226,7 +218,7 @@ async function createApp(appType) {
         } else {
             res.status(500);
             res.render('error', {
-                message: 'Mailtrain is starting. Try again after a few seconds.',
+                message: tUI('mailtrainIsStartingTryAgainAfterAFew', req.locale),
                 error: {}
             });
         }
@@ -390,7 +382,7 @@ async function createApp(appType) {
                 log.verbose('HTTP', err);
                 res.status(err.status || 500);
                 res.render('error', {
-                    message: err.message,
+                    message: err instanceof interoperableErrors.NotFoundError && err.message === 'Not Found' ? tUI('notFound', req.locale || config.defaultLanguage) : err.message,
                     error: config.sendStacktracesToClient ? err : {},
                     publicPath
                 });

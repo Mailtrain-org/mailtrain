@@ -139,18 +139,18 @@ export default class Share extends Component {
 
         let usersLabelIndex = 1;
         const usersColumns = [
-            { data: 1, title: "Username" },
+            { data: 1, title: t('username') },
         ];
 
         if (mailtrainConfig.isAuthMethodLocal) {
-            usersColumns.push({ data: 2, title: "Full Name" });
+            usersColumns.push({ data: 2, title: t('fullName') });
             usersLabelIndex = 2;
         }
 
 
         const rolesColumns = [
-            { data: 1, title: "Name" },
-            { data: 2, title: "Description" },
+            { data: 1, title: t('name') },
+            { data: 2, title: t('description') },
         ];
 
 

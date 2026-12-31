@@ -101,7 +101,7 @@ async function captureFlashMessages(res) {
 
 
 router.getAsync('/confirm/subscribe/:cid', async (req, res) => {
-    const confirmation = await takeConfirmationAndValidate(req, 'subscribe', () => new interoperableErrors.InvalidConfirmationForSubscriptionError('Request invalid or already completed. If your subscription request is still pending, please subscribe again.'));
+    const confirmation = await takeConfirmationAndValidate(req, 'subscribe', () => new interoperableErrors.InvalidConfirmationForSubscriptionError(tUI('requestInvalidOrAlreadyCompleted', req.locale)));
     const data = confirmation.data;
 
     const meta = {
@@ -118,7 +118,7 @@ router.getAsync('/confirm/subscribe/:cid', async (req, res) => {
         await subscriptions.create(contextHelpers.getAdminContext(), confirmation.list, subscription,  SubscriptionSource.SUBSCRIPTION_FORM, meta);
     } catch (err) {
         if (err instanceof interoperableErrors.DuplicitEmailError) {
-            throw new interoperableErrors.DuplicitEmailError('Subscription already present'); // This is here to provide some meaningful error message.
+            throw new interoperableErrors.DuplicitEmailError(tUI('subscriptionAlreadyPresent', req.locale)); // This is here to provide some meaningful error message.
         } else {
             throw err;
         }
@@ -133,7 +133,7 @@ router.getAsync('/confirm/subscribe/:cid', async (req, res) => {
 
 
 router.getAsync('/confirm/change-address/:cid', async (req, res) => {
-    const confirmation = await takeConfirmationAndValidate(req, 'change-address', () => new interoperableErrors.InvalidConfirmationForAddressChangeError('Request invalid or already completed. If your address change request is still pending, please change the address again.'));
+    const confirmation = await takeConfirmationAndValidate(req, 'change-address', () => new interoperableErrors.InvalidConfirmationForAddressChangeError(tUI('requestInvalidOrAlreadyCompleted-1', req.locale)));
     const list = await lists.getById(contextHelpers.getAdminContext(), confirmation.list);
     const data = confirmation.data;
 
@@ -147,7 +147,7 @@ router.getAsync('/confirm/change-address/:cid', async (req, res) => {
 
 
 router.getAsync('/confirm/unsubscribe/:cid', async (req, res) => {
-    const confirmation = await takeConfirmationAndValidate(req, 'unsubscribe', () => new interoperableErrors.InvalidConfirmationForUnsubscriptionError('Request invalid or already completed. If your unsubscription request is still pending, please unsubscribe again.'));
+    const confirmation = await takeConfirmationAndValidate(req, 'unsubscribe', () => new interoperableErrors.InvalidConfirmationForUnsubscriptionError(tUI('requestInvalidOrAlreadyCompleted-2', req.locale)));
     const list = await lists.getById(contextHelpers.getAdminContext(), confirmation.list);
     const data = confirmation.data;
 
@@ -240,7 +240,7 @@ router.postAsync('/:cid/subscribe', passport.parseForm, corsOrCsrfProtection, as
 
     if (!email) {
         if (req.xhr) {
-            throw new Error('Email address not set');
+            throw new Error(tUI('emailAddressNotSet', req.locale));
         }
 
         req.flash('danger', tUI('emailAddressNotSet', req.locale));
@@ -363,7 +363,7 @@ router.getAsync('/:lcid/manage/:ucid', passport.csrfProtection, async (req, res)
     const subscription = await subscriptions.getByCid(contextHelpers.getAdminContext(), list.id, req.params.ucid);
 
     if (subscription.status !== SubscriptionStatus.SUBSCRIBED) {
-        throw new interoperableErrors.NotFoundError('Subscription not found in this list');
+        throw new interoperableErrors.NotFoundError(tUI('subscriptionNotFoundInThisList', req.locale));
     }
 
     const data = {};
@@ -404,7 +404,7 @@ router.postAsync('/:lcid/manage', passport.parseForm, passport.csrfProtection, a
         await subscriptions.updateManaged(contextHelpers.getAdminContext(), list.id, req.body.cid, subscriptionData);
     } catch (err) {
         if (err instanceof interoperableErrors.NotFoundError) {
-            throw new interoperableErrors.NotFoundError('Subscription not found in this list');
+            throw new interoperableErrors.NotFoundError(tUI('subscriptionNotFoundInThisList', req.locale));
         } else {
             throw err;
         }
@@ -418,7 +418,7 @@ router.getAsync('/:lcid/manage-address/:ucid', passport.csrfProtection, async (r
     const subscription = await subscriptions.getByCid(contextHelpers.getAdminContext(), list.id, req.params.ucid, false);
 
     if (subscription.status !== SubscriptionStatus.SUBSCRIBED) {
-        throw new interoperableErrors.NotFoundError('Subscription not found in this list');
+        throw new interoperableErrors.NotFoundError(tUI('subscriptionNotFoundInThisList', req.locale));
     }
 
     const data = {};
@@ -454,7 +454,7 @@ router.postAsync('/:lcid/manage-address', passport.parseForm, passport.csrfProte
     const subscription = await subscriptions.getByCid(contextHelpers.getAdminContext(), list.id, req.body.cid, false);
 
     if (subscription.status !== SubscriptionStatus.SUBSCRIBED) {
-        throw new interoperableErrors.NotFoundError('Subscription not found in this list');
+        throw new interoperableErrors.NotFoundError(tUI('subscriptionNotFoundInThisList', req.locale));
     }
 
     if (subscription.email === emailNew) {
@@ -515,7 +515,7 @@ router.getAsync('/:lcid/unsubscribe/:ucid', passport.csrfProtection, async (req,
         const subscription = await subscriptions.getByCid(contextHelpers.getAdminContext(), list.id, req.params.ucid, false);
 
         if (subscription.status !== SubscriptionStatus.SUBSCRIBED) {
-            throw new interoperableErrors.NotFoundError('Subscription not found in this list');
+            throw new interoperableErrors.NotFoundError(tUI('subscriptionNotFoundInThisList', req.locale));
         }
 
         const data = {};
@@ -570,7 +570,7 @@ async function handleUnsubscribe(list, subscriptionCid, autoUnsubscribe, campaig
 
         } catch (err) {
             if (err instanceof interoperableErrors.NotFoundError) {
-                throw new interoperableErrors.NotFoundError('Subscription not found in this list'); // This is here to provide some meaningful error message.
+                throw new interoperableErrors.NotFoundError(tUI('subscriptionNotFoundInThisList', req.locale)); // This is here to provide some meaningful error message.
             }
         }
 
@@ -578,7 +578,7 @@ async function handleUnsubscribe(list, subscriptionCid, autoUnsubscribe, campaig
         const subscription = await subscriptions.getByCid(contextHelpers.getAdminContext(), list.id, subscriptionCid, false);
 
         if (subscription.status !== SubscriptionStatus.SUBSCRIBED) {
-            throw new interoperableErrors.NotFoundError('Subscription not found in this list');
+            throw new interoperableErrors.NotFoundError(tUI('subscriptionNotFoundInThisList', req.locale));
         }
 
         if (list.unsubscription_mode === lists.UnsubscriptionMode.TWO_STEP || list.unsubscription_mode === lists.UnsubscriptionMode.TWO_STEP_WITH_FORM) {
@@ -633,7 +633,7 @@ router.postAsync('/publickey', passport.parseForm, async (req, res) => {
     const configItems = await settings.get(contextHelpers.getAdminContext(), ['pgpPassphrase', 'pgpPrivateKey']);
 
     if (!configItems.pgpPrivateKey) {
-        const err = new Error('Public key is not set');
+        const err = new Error(tUI('publicKeyIsNotSet', req.locale));
         err.status = 404;
         throw err;
     }
@@ -649,7 +649,7 @@ router.postAsync('/publickey', passport.parseForm, async (req, res) => {
     }
 
     if (!privKey) {
-        const err = new Error('Public key is not set');
+        const err = new Error(tUI('publicKeyIsNotSet', req.locale));
         err.status = 404;
         throw err;
     }

@@ -528,27 +528,27 @@ export default class CUD extends Component {
                                             </small>
                                         </div>
                                         <p>
-                                            <ActionLink onClickAsync={async () => await this.preview('web_subscribe')}>Subscribe</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_subscribe')}>{t('webSubscribe')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_confirm_subscription_notice')}>Confirm Subscription Notice</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_confirm_subscription_notice')}>{t('webConfirmSubscriptionNotice')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_confirm_unsubscription_notice')}>Confirm Unsubscription Notice</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_confirm_unsubscription_notice')}>{t('webConfirmUnsubscriptionNotice')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_subscribed_notice')}>Subscribed Notice</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_subscribed_notice')}>{t('webSubscribedNotice')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_updated_notice')}>Updated Notice</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_updated_notice')}>{t('webUpdatedNotice')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_unsubscribed_notice')}>Unsubscribed Notice</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_unsubscribed_notice')}>{t('webUnsubscribedNotice')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_manual_unsubscribe_notice')}>Manual Unsubscribe Notice</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_manual_unsubscribe_notice')}>{t('webManualUnsubscribeNotice')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_unsubscribe')}>Unsubscribe</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_unsubscribe')}>{t('webUnsubscribe')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_manage')}>Manage</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_manage')}>{t('webManagePreferences')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_manage_address')}>Manage Address</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_manage_address')}>{t('webManageAddress')}</ActionLink>
                                             {' | '}
-                                            <ActionLink onClickAsync={async () => await this.preview('web_privacy_policy_notice')}>Privacy Policy</ActionLink>
+                                            <ActionLink onClickAsync={async () => await this.preview('web_privacy_policy_notice')}>{t('privacyPolicy')}</ActionLink>
                                         </p>
                                     </AlignedRow>
                                     {this.state.previewContents &&

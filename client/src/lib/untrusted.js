@@ -186,7 +186,8 @@ class ErrorBoundary extends Component {
 
     render() {
         if (this.state.hasError) {
-            return <p>Embedding failed. There is probably error in panel parameters.</p>;
+            const t = this.props.t;
+            return <p>{t('embeddingFailedThereIsProbablyErrorIn')}</p>;
         }
 
         return this.props.children;
@@ -265,7 +266,7 @@ export class UntrustedContentRoot extends Component {
 
         if (this.state.initialized) {
             return (
-                <ErrorBoundary>
+                <ErrorBoundary t={t}>
                     {this.props.render(this.state.contentProps)}
                 </ErrorBoundary>
             );

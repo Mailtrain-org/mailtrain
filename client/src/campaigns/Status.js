@@ -667,7 +667,7 @@ export default class Status extends Component {
                 {entity.type === CampaignType.RSS &&
                     <div>
                         <hr/>
-                        <h3>RSS Entries</h3>
+                        <h3>{t('rssEntries')}</h3>
                         <p>{t('ifANewEntryIsFoundFromCampaignFeedANew')}</p>
                         <Table withHeader dataUrl={`rest/campaigns-children/${this.props.entity.id}`} columns={campaignsChildrenColumns} order={[3, 'desc']}/>
                     </div>
