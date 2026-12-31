@@ -121,7 +121,7 @@ class Table extends Component {
         const count = this.selectionMap.size;
         if (this.selectionMap.size > 0) {
             const jqInfo = jQuery('<span>' + t('countEntriesSelected', { count }) + ' </span>');
-            const jqDeselectLink = jQuery('<a href="">Deselect all.</a>').on('click', ::this.deselectAll);
+            const jqDeselectLink = jQuery('<a href=""></a>').text(t('deselectAll')).on('click', ::this.deselectAll);
 
             this.jqSelectInfo.empty().append(jqInfo).append(jqDeselectLink);
         } else {

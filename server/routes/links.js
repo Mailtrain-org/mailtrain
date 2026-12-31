@@ -4,6 +4,7 @@ const log = require('../lib/log');
 const config = require('../lib/config');
 const router = require('../lib/router-async').create();
 const links = require('../models/links');
+const {tUI} = require('../lib/translate');
 const interoperableErrors = require('../../shared/interoperable-errors');
 
 const trackImg = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -19,7 +20,7 @@ router.getAsync('/:campaign/:list/:subscription/:link', async (req, res) => {
 
     } else {
         log.error('Redirect', 'Unresolved URL: <%s>', req.url);
-        throw new interoperableErrors.NotFoundError('Oops, we couldn\'t find a link for the URL you clicked');
+        throw new interoperableErrors.NotFoundError(tUI('oopsWeCouldntFindALinkForTheUrlYou', req.locale));
     }
 });
 

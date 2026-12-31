@@ -40,7 +40,7 @@ export function getTemplateTypes(t) {
                     <div>
                         <p>{t('invalidMjml')}</p>
                         <ul className={styles.errorsList}>
-                            {res.errors.map((err, idx) => <li key={idx}>Line {err.line}: {err.message}</li>)}
+                            {res.errors.map((err, idx) => <li key={idx}>{t('lineLineNumber', {lineNumber: err.line})} {err.message}</li>)}
                         </ul>
                     </div>
                 );

@@ -73,10 +73,11 @@ class MosaicoSandbox extends Component {
     }
 
     componentDidMount() {
+        const t = this.props.t;
         parentRPC.setMethodHandler('exportState', ::this.exportState);
 
         if (!Mosaico.isCompatible()) {
-            alert('Update your browser!');
+            alert(t('updateYourBrowser'));
             return;
         }
 
@@ -128,40 +129,40 @@ class MosaicoSandbox extends Component {
                 plugins: ["link hr paste lists textcolor code nonbreaking visualblocks emoticons searchreplace charmap"],
                 style_formats: [
                     {
-                        title: 'Headings', items: [
-                            { title: 'Heading 1', format: 'h1' },
-                            { title: 'Heading 2', format: 'h2' },
-                            { title: 'Heading 3', format: 'h3' },
-                            { title: 'Heading 4', format: 'h4' },
-                            { title: 'Heading 5', format: 'h5' },
-                            { title: 'Heading 6', format: 'h6' }
+                        title: t('headings'), items: [
+                            { title: t('heading1'), format: 'h1' },
+                            { title: t('heading2'), format: 'h2' },
+                            { title: t('heading3'), format: 'h3' },
+                            { title: t('heading4'), format: 'h4' },
+                            { title: t('heading5'), format: 'h5' },
+                            { title: t('heading6'), format: 'h6' }
                         ]
                     },
                     {
-                        title: 'Inline', items: [
-                            { title: 'Bold', format: 'bold' },
-                            { title: 'Italic', format: 'italic' },
-                            { title: 'Underline', format: 'underline' },
-                            { title: 'Strikethrough', format: 'strikethrough' },
-                            { title: 'Superscript', format: 'superscript' },
-                            { title: 'Subscript', format: 'subscript' },
-                            { title: 'Code', format: 'code' }
+                        title: t('inline'), items: [
+                            { title: t('bold'), format: 'bold' },
+                            { title: t('italic'), format: 'italic' },
+                            { title: t('underline'), format: 'underline' },
+                            { title: t('strikethrough'), format: 'strikethrough' },
+                            { title: t('superscript'), format: 'superscript' },
+                            { title: t('subscript'), format: 'subscript' },
+                            { title: t('code'), format: 'code' }
                         ]
                     },
                     {
-                        title: 'Blocks', items: [
-                            { title: 'Paragraph', format: 'p' },
-                            { title: 'Blockquote', format: 'blockquote' },
-                            { title: 'Div', format: 'div' },
-                            { title: 'Pre', format: 'pre' }
+                        title: t('blocks'), items: [
+                            { title: t('paragraph'), format: 'p' },
+                            { title: t('blockquote'), format: 'blockquote' },
+                            { title: t('div'), format: 'div' },
+                            { title: t('pre'), format: 'pre' }
                         ]
                     },
                     {
-                        title: 'Align', items: [
-                            { title: 'Left', format: 'alignleft' },
-                            { title: 'Center', format: 'aligncenter' },
-                            { title: 'Right', format: 'alignright' },
-                            { title: 'Justify', format: 'alignjustify' }
+                        title: t('align'), items: [
+                            { title: t('left'), format: 'alignleft' },
+                            { title: t('center'), format: 'aligncenter' },
+                            { title: t('right'), format: 'alignright' },
+                            { title: t('justify'), format: 'alignjustify' }
                         ]
                     },
                     /* Here an example of custom styling:

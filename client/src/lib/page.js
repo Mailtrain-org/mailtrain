@@ -69,7 +69,8 @@ class Breadcrumb extends Component {
 
         const renderedElems = [...route.parents.map(x => this.renderElement(x)), this.renderElement(route, true)];
 
-        return <nav aria-label="breadcrumb"><ol className="breadcrumb">{renderedElems}</ol></nav>;
+        const t = this.props.t;
+        return <nav aria-label={t('breadcrumb')}><ol className="breadcrumb">{renderedElems}</ol></nav>;
     }
 }
 
@@ -189,7 +190,7 @@ function renderFrameWithContent(t, panelInFullScreen, showSidebar, primaryMenu, 
 
                         <Link className="navbar-brand" to="/"><div><Icon icon="envelope"/> Mailtrain</div></Link>
 
-                        <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#mtMainNavbar" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+                        <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#mtMainNavbar" aria-controls="navbarColor01" aria-expanded="false" aria-label={t('toggleNavigation')}>
                             <span className="navbar-toggler-icon"/>
                         </button>
 
@@ -311,7 +312,7 @@ class PanelRoute extends Component {
                     content = (
                         <>
                             <div key="tertiaryNav" className="mt-breadcrumb-and-tertiary-navbar">
-                                <Breadcrumb route={route} params={params} resolved={resolved}/>
+                                <Breadcrumb t={t} route={route} params={params} resolved={resolved}/>
                                 <TertiaryNavBar route={route} params={params} resolved={resolved}/>
                             </div>
                             {panelContent}

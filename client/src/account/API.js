@@ -153,7 +153,6 @@ export default class API extends Component {
                 <ul>
                     <li>
                         <strong>FORCE_SUBSCRIBE</strong> – {t('setToYesIfYouWantToMakeSureTheEmailIs')}
-                        by default.
                     </li>
                     <li>
                         <strong>REQUIRE_CONFIRMATION</strong> – {t('setToYesIfYouWantToSendConfirmationEmail')}
@@ -276,20 +275,20 @@ export default class API extends Component {
                     <li><strong>NAME</strong> – {t('fieldName')} (<em>{t('required')}</em>)</li>
                     <li><strong>TYPE</strong> – {t('oneOfTheFollowingTypes')}
                         <ul>
-                            <li><strong>text</strong> &ndash; Text</li>
-                            <li><strong>website</strong> &ndash; Website</li>
-                            <li><strong>longtext</strong> &ndash; Multi-line text</li>
-                            <li><strong>gpg</strong> &ndash; GPG Public Key</li>
-                            <li><strong>number</strong> &ndash; Number</li>
-                            <li><strong>radio</strong> &ndash; Radio Buttons</li>
-                            <li><strong>checkbox</strong> &ndash; Checkboxes</li>
-                            <li><strong>dropdown</strong> &ndash; Drop Down</li>
-                            <li><strong>date-us</strong> &ndash; Date (MM/DD/YYY)</li>
-                            <li><strong>date-eur</strong> &ndash; Date (DD/MM/YYYY)</li>
-                            <li><strong>birthday-us</strong> &ndash; Birthday (MM/DD)</li>
-                            <li><strong>birthday-eur</strong> &ndash; Birthday (DD/MM)</li>
-                            <li><strong>json</strong> &ndash; JSON value for custom rendering</li>
-                            <li><strong>option</strong> &ndash; Option</li>
+                            <li><strong>text</strong> &ndash; {t('text')}</li>
+                            <li><strong>website</strong> &ndash; {t('website')}</li>
+                            <li><strong>longtext</strong> &ndash; {t('multilineText')}</li>
+                            <li><strong>gpg</strong> &ndash; {t('gpgPublicKey')}</li>
+                            <li><strong>number</strong> &ndash; {t('number')}</li>
+                            <li><strong>radio</strong> &ndash; {t('radioButtons')}</li>
+                            <li><strong>checkbox</strong> &ndash; {t('checkboxes')}</li>
+                            <li><strong>dropdown</strong> &ndash; {t('dropdown')}</li>
+                            <li><strong>date-us</strong> &ndash; {t('dateMmddyyyy')}</li>
+                            <li><strong>date-eur</strong> &ndash; {t('dateDdmmyyyy')}</li>
+                            <li><strong>birthday-us</strong> &ndash; {t('birthdayMmdd')}</li>
+                            <li><strong>birthday-eur</strong> &ndash; {t('birthdayDdmm')}</li>
+                            <li><strong>json</strong> &ndash; {t('jsonValueForCustomRendering')}</li>
+                            <li><strong>option</strong> &ndash; {t('option')}</li>
                         </ul>
                     </li>
                     <li><strong>GROUP</strong> – {t('ifTheTypeIsOptionThenYouAlsoNeedTo')}</li>

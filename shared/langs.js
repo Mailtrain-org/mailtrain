@@ -46,6 +46,16 @@ const langCodes = {
         getLabel: t => 'English',
         longCode: 'en-US'
     },
+    'ca-ES': {
+        getShortLabel: t => 'CA',
+        getLabel: t => 'Català',
+        longCode: 'ca-ES'
+    },
+    'ca-valencia': {
+        getShortLabel: t => 'CA-V',
+        getLabel: t => 'Català (valencià)',
+        longCode: 'ca-valencia'
+    },
     'es-ES': {
         getShortLabel: t => 'ES',
         getLabel: t => 'Español',
@@ -78,9 +88,31 @@ const langCodes = {
     }
 }
 
+// Accept the BCP 47 variant (with or without region) and common POSIX aliases.
+function isValencianLanguage(lng) {
+    return typeof lng === 'string' && /^ca(?:[-_]es)?[-_@]valencia$/i.test(lng);
+}
+
+function getCanonicalLanguageCode(lng) {
+    return isValencianLanguage(lng) ? 'ca-valencia' : lng;
+}
+
+// i18next 19 uppercases the second subtag of a two-part language code.
+function getI18nLanguageCodes(lng) {
+    return isValencianLanguage(lng) ? ['ca-VALENCIA', 'ca-ES-valencia'] : [lng];
+}
+
+function getI18nLanguageCode(lng) {
+    return getI18nLanguageCodes(lng)[0];
+}
+
 function getLang(lng) {
-    return langCodes[lng];
+    return langCodes[getCanonicalLanguageCode(lng)];
 }
 
 module.exports.convertToFake = convertToFake;
 module.exports.getLang = getLang;
+module.exports.isValencianLanguage = isValencianLanguage;
+module.exports.getCanonicalLanguageCode = getCanonicalLanguageCode;
+module.exports.getI18nLanguageCodes = getI18nLanguageCodes;
+module.exports.getI18nLanguageCode = getI18nLanguageCode;

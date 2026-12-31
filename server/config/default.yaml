@@ -48,6 +48,8 @@ defaultLanguage: en-US
 enabledLanguages:
 - en-US
 - es-ES
+- ca-ES
+- ca-valencia
 - pt-BR
 - de-DE
 - fr-FR

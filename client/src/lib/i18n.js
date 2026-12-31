@@ -8,11 +8,13 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import mailtrainConfig from 'mailtrainConfig';
 import moment from 'moment';
 
-import {convertToFake, getLang} from '../../../shared/langs';
+import {convertToFake, getLang, getI18nLanguageCode, getI18nLanguageCodes} from '../../../shared/langs';
 import {createComponentMixin} from "./decorator-helpers";
 
 import lang_en_US_common from "../../../locales/en-US/common";
 import lang_es_ES_common from "../../../locales/es-ES/common";
+import lang_ca_ES_common from "../../../locales/ca-ES/common";
+import lang_ca_valencia_common from "../../../locales/ca-valencia/common";
 import lang_pt_BR_common from "../../../locales/pt-BR/common";
 import lang_de_DE_common from "../../../locales/de-DE/common";
 import lang_fr_FR_common from "../../../locales/fr-FR/common";
@@ -21,6 +23,8 @@ import lang_ru_RU_common from "../../../locales/ru-RU/common";
 const resourcesCommon = {
     'en-US': lang_en_US_common,
     'es-ES': lang_es_ES_common,
+    'ca-ES': lang_ca_ES_common,
+    'ca-valencia': lang_ca_valencia_common,
     'pt-BR': lang_pt_BR_common,
     'de-DE': lang_de_DE_common,
     'fr-FR': lang_fr_FR_common,
@@ -31,9 +35,11 @@ const resourcesCommon = {
 const resources = {};
 for (const lng of mailtrainConfig.enabledLanguages) {
     const langDesc = getLang(lng);
-    resources[langDesc.longCode] = {
-        common: resourcesCommon[langDesc.longCode]
-    };
+    for (const code of getI18nLanguageCodes(langDesc.longCode)) {
+        resources[code] = {
+            common: resourcesCommon[langDesc.longCode]
+        };
+    }
 }
 
 i18n
@@ -41,7 +47,7 @@ i18n
     .init({
         resources,
 
-        fallbackLng: mailtrainConfig.defaultLanguage,
+        fallbackLng: getI18nLanguageCode(mailtrainConfig.defaultLanguage),
         defaultNS: 'common',
 
         interpolation: {
@@ -60,7 +66,7 @@ i18n
             caches: ['localStorage', 'cookie']
         },
 
-        whitelist: mailtrainConfig.enabledLanguages,
+        whitelist: Object.keys(resources),
         load: 'currentOnly',
 
         debug: false

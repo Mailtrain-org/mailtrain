@@ -1,10 +1,10 @@
 <mj-section>
     <mj-column>
         <mj-text mj-class="h3">
-            Online Unsubscription Is Not Possible
+            {{#translate}}onlineUnsubscriptionIsNotPossible{{/translate}}
         </mj-text>
         <mj-text mj-class="p">
-            Please contact us at <a href="mailto:{{contactAddress}}">{{contactAddress}}</a> to get removed from the list.
+            {{#translate}}toUnsubscribeFromTheListPleaseContactUs{{/translate}} <a href="mailto:{{contactAddress}}">{{contactAddress}}</a>.
         </mj-text>
         <mj-button mj-class="button" href="{{homepage}}">
             {{#translate}}returnToOurWebsite{{/translate}}
